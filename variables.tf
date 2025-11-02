@@ -18,3 +18,8 @@ variable "ami_id" {
   description = "My instance ami id"
   default     = "ami-0f9708d1cd2cfee41"
 }
+variable "instance_type" {
+    type = string
+    description = "My instance type"
+    default = "t2.micro"
+}
