@@ -46,3 +46,7 @@ resource "aws_instance" "webserver" {
     Environment = "production"
   }
 }
+#Allocating elastic ip
+resource "aws_eip" "webserver" {
+  domain   = "vpc"
+}
