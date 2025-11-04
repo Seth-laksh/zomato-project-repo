@@ -46,6 +46,11 @@ resource "aws_instance" "webserver" {
     Environment = "production"
   }
 }
+#Allocating elastic ip
+resource "aws_eip" "webserver" {
+  domain   = "vpc"
+}
+
 #Associating elastic ip
 resource "aws_eip_association" "webserver" {
   instance_id   = aws_instance.webserver.id
@@ -59,5 +64,4 @@ resource "aws_route53_record" "webserver" {
   type    = "A"
   ttl     = 5
   records = [ aws_eip.webserver.public_ip ]
->>>>>>> route53_eip_add
 }
