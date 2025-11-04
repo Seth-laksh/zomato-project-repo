@@ -103,3 +103,9 @@ resource "aws_security_group" "Db_server" {
     "Environment" = var.project_environment
   }
 }
+resource "aws_instance" "Db_server" {
+  ami                    = var.ami_id
+  instance_type          = var.instance_type
+  key_name               = aws_key_pair.authentication_key.key_name
+  vpc_security_group_ids = [aws_security_group.Db_server.id]
+  }
